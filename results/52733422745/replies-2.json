@@ -1,0 +1,73 @@
+{
+  "seed": 2,
+  "orders": 20000,
+  "kills": 100,
+  "version": "PostgreSQL 19.0 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+  "node": "v22.23.5",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "cores": 4,
+  "arch": "x64",
+  "replies": [
+    {
+      "mode": "say-failed",
+      "orders": 20000,
+      "paidAgain": 555,
+      "ordersChargedTwice": 555,
+      "paidButNotCharged": 0,
+      "onStatementButNotPaidHere": 571,
+      "stillUnknown": 0,
+      "seconds": 15
+    },
+    {
+      "mode": "ask-then-fail",
+      "orders": 20000,
+      "paidAgain": 390,
+      "ordersChargedTwice": 390,
+      "paidButNotCharged": 0,
+      "onStatementButNotPaidHere": 393,
+      "stillUnknown": 0,
+      "seconds": 16
+    },
+    {
+      "mode": "wait-ask-then-fail",
+      "orders": 20000,
+      "paidAgain": 262,
+      "ordersChargedTwice": 262,
+      "paidButNotCharged": 0,
+      "onStatementButNotPaidHere": 266,
+      "stillUnknown": 0,
+      "seconds": 16
+    },
+    {
+      "mode": "cancel, network forgets unknown numbers",
+      "orders": 20000,
+      "paidAgain": 548,
+      "ordersChargedTwice": 379,
+      "paidButNotCharged": 0,
+      "onStatementButNotPaidHere": 387,
+      "stillUnknown": 0,
+      "seconds": 16
+    },
+    {
+      "mode": "cancel, network remembers unknown numbers",
+      "orders": 20000,
+      "paidAgain": 553,
+      "ordersChargedTwice": 0,
+      "paidButNotCharged": 0,
+      "onStatementButNotPaidHere": 0,
+      "stillUnknown": 0,
+      "seconds": 16
+    },
+    {
+      "mode": "send-again-same-number",
+      "orders": 20000,
+      "paidAgain": 0,
+      "ordersChargedTwice": 0,
+      "paidButNotCharged": 0,
+      "onStatementButNotPaidHere": 0,
+      "stillUnknown": 0,
+      "seconds": 15
+    }
+  ],
+  "crash": []
+}

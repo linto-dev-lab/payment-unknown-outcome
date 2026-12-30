@@ -1,0 +1,40 @@
+{
+  "seed": 1,
+  "orders": 20000,
+  "kills": 100,
+  "version": "PostgreSQL 19.0 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+  "node": "v22.23.5",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "cores": 4,
+  "arch": "x64",
+  "replies": [],
+  "crash": [
+    {
+      "mode": "record-after",
+      "killed": 100,
+      "orders": 5178,
+      "ordersChargedTwice": 1147,
+      "paidButNotCharged": 0,
+      "onStatementButNotPaidHere": 1431,
+      "stillUnknown": 0
+    },
+    {
+      "mode": "record-before-new-number",
+      "killed": 100,
+      "orders": 4046,
+      "ordersChargedTwice": 925,
+      "paidButNotCharged": 0,
+      "onStatementButNotPaidHere": 1114,
+      "stillUnknown": 0
+    },
+    {
+      "mode": "record-before-same-number",
+      "killed": 100,
+      "orders": 5488,
+      "ordersChargedTwice": 14,
+      "paidButNotCharged": 0,
+      "onStatementButNotPaidHere": 14,
+      "stillUnknown": 0
+    }
+  ]
+}
