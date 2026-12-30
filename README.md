@@ -35,6 +35,16 @@ The payment service is killed with SIGKILL 100 to 300 ms after it starts, again 
 - It is said not to only if the count is 0 in all 5 runs. This means "not seen here", backed by the reasoning about each step, not a proof.
 - Counts depend on the delays chosen above. They are reported with those conditions and never as a rate seen in real payments.
 
+## First run, and a fault in our own code
+
+In run 52733422745, `record-before-same-number` still charged 14 orders twice in one of the 5 runs, so it failed the criteria above. The raw results are kept in `results/52733422745`.
+
+The service read the saved number before writing its own. When a killed process left a write waiting in the database, the next process saw no row, wrote nothing because the row then appeared, and went on with the number it had just made instead of the saved one. A later process used the saved one. The service now reads the number back after the write.
+
+`stalled-write.mjs` provokes this order of events. Locally, 20 rounds with the old code charged twice in 12, and 20 rounds with the new code in none. The run itself did not log each step, so this is the cause we could reproduce, not one we observed in that run.
+
+The criteria and the conditions stay the same for the next run.
+
 ## Run
 
 ```bash

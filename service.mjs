@@ -36,7 +36,8 @@ async function crash({ key, order }) {
     let id = randomUUID();
     if (mode !== "record-after") {
       await db.query("INSERT INTO payments (key, order_id, network_id, status) VALUES ($1, $2, $3, 'sending') ON CONFLICT DO NOTHING", [key, order, id]);
-      if (mode === "record-before-same-number") id = saved?.network_id ?? id;
+      // Read the number back after the write. A killed process may have written one that was not visible above.
+      if (mode === "record-before-same-number") id = (await db.query("SELECT network_id FROM payments WHERE key = $1", [key])).rows[0].network_id;
     }
     await until("/charge", id, order);
     await db.query("INSERT INTO payments (key, order_id, network_id, status) VALUES ($1, $2, $3, 'paid') ON CONFLICT (key) DO UPDATE SET status = 'paid', network_id = $3", [key, order, id]);
