@@ -1,0 +1,32 @@
+name: measure
+on:
+  workflow_dispatch:
+    inputs:
+      orders: { default: "20000", description: "orders per design in experiment 1" }
+      kills: { default: "100", description: "kills per design in experiment 2" }
+permissions:
+  contents: read
+jobs:
+  measure:
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [1, 2, 3, 4, 5]
+        experiment: [replies, crash]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:19-alpine@sha256:c11abae8b93955fd349fc6aa13cb13b950b8dd7a9317ed11d48f87446a2e641b
+        env: { POSTGRES_HOST_AUTH_METHOD: trust }
+        ports: ["127.0.0.1:55434:5432"]
+        options: --health-cmd "pg_isready -h 127.0.0.1 -U postgres" --health-interval 2s --health-timeout 2s --health-retries 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: npm ci
+      - env: { ORDERS: "${{ inputs.orders }}", KILLS: "${{ inputs.kills }}" }
+        run: node run.mjs --seed ${{ matrix.seed }} --only ${{ matrix.experiment }} --orders "$ORDERS" --kills "$KILLS" --out results/${{ matrix.experiment }}-${{ matrix.seed }}.json
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: "${{ matrix.experiment }}-${{ matrix.seed }}", path: results/ }
