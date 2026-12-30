@@ -43,7 +43,7 @@ The service read the saved number before writing its own. When a killed process 
 
 `stalled-write.mjs` provokes this order of events. Locally, 20 rounds with the old code charged twice in 12, and 20 rounds with the new code in none. The run itself did not log each step, so this is the cause we could reproduce, not one we observed in that run.
 
-The criteria and the conditions stay the same for the next run.
+The criteria and the conditions stayed the same for the next run, 52734177388. It met them: 0 orders charged twice in all 5 runs for `record-before-same-number`, `send-again-same-number` and `cancel` with a network that remembers. Every other design charged customers twice in all 5 runs. The totals are in `results/52734177388/summary.md`.
 
 ## Run
 
